@@ -7,6 +7,12 @@ import {
   getOfficialPortals,
 } from './guidanceLogic.ts';
 import { coerceUiLanguage, I18N } from './i18n.ts';
+import {
+  computeBoxCenterNorm,
+  computeLoupePosition,
+  computeLoupeSourceCrop,
+  filterBoxesByCategory,
+} from './loupeMath.ts';
 import { buildPdfDocument, exportInspectionPdf } from './pdfReport.ts';
 
 declare global {
@@ -28,6 +34,12 @@ declare global {
       getNeverDoRules: typeof getNeverDoRules;
       buildSpeechScript: typeof buildSpeechScript;
       buildShareWarningText: typeof buildShareWarningText;
+    };
+    NoticeXrayLoupe?: {
+      computeBoxCenterNorm: typeof computeBoxCenterNorm;
+      computeLoupeSourceCrop: typeof computeLoupeSourceCrop;
+      computeLoupePosition: typeof computeLoupePosition;
+      filterBoxesByCategory: typeof filterBoxesByCategory;
     };
   }
 }
@@ -52,4 +64,11 @@ window.NoticeXrayGuidance = {
   getNeverDoRules,
   buildSpeechScript,
   buildShareWarningText,
+};
+
+window.NoticeXrayLoupe = {
+  computeBoxCenterNorm,
+  computeLoupeSourceCrop,
+  computeLoupePosition,
+  filterBoxesByCategory,
 };

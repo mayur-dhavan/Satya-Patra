@@ -101,6 +101,17 @@ export interface UiDictionary {
   chooseAnotherBtn: string;
   toastReadyFlags: string;
   toastReadyClear: string;
+  dockCamera: string;
+  dockGallery: string;
+  dockPaste: string;
+  tabReport: string;
+  tabXray: string;
+  tabVerify: string;
+  loupeLabel: string;
+  filterAllLabel: string;
+  tapToInspectHint: string;
+  scanningStageText: string;
+  newScanBtn: string;
   documentTypes: Record<string, string>;
   languages: Record<string, string>;
   identifierKinds: Record<string, string>;
@@ -213,6 +224,17 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     chooseAnotherBtn: 'Choose Another',
     toastReadyFlags: 'Inspection ready — {n} warning(s) highlighted',
     toastReadyClear: 'Inspection ready — no major scam signs found',
+    dockCamera: 'Camera',
+    dockGallery: 'Gallery',
+    dockPaste: 'Paste URL',
+    tabReport: 'Report',
+    tabXray: 'X-Ray',
+    tabVerify: 'Verify',
+    loupeLabel: 'Loupe 2.2x',
+    filterAllLabel: 'All',
+    tapToInspectHint: 'Tap box or drag for 2.2x optical loupe',
+    scanningStageText: 'Scanning document with Satya Patra X-Ray...',
+    newScanBtn: 'New Scan',
     documentTypes: {
       court_summons_or_notice: 'Court summons or notice',
       police_or_agency_notice: 'Police or agency notice',
@@ -359,6 +381,17 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     chooseAnotherBtn: 'दूसरी फोटो चुनें',
     toastReadyFlags: 'जांच पूरी हुई — {n} संदिग्ध बातें मिलीं',
     toastReadyClear: 'जांच पूरी हुई — कोई बड़ा खतरा नहीं दिखा',
+    dockCamera: 'कैमरा',
+    dockGallery: 'फोटो चुनें',
+    dockPaste: 'लिंक / टेक्स्ट',
+    tabReport: 'रिपोर्ट',
+    tabXray: 'एक्स-रे',
+    tabVerify: 'सत्यापन',
+    loupeLabel: 'ज़ूम 2.2x',
+    filterAllLabel: 'सभी',
+    tapToInspectHint: 'बड़ा देखने के लिए बॉक्स पर टैप या स्लाइड करें',
+    scanningStageText: 'सत्य पत्र एक्स-रे से जांच चल रही है...',
+    newScanBtn: 'नई जांच',
     documentTypes: {
       court_summons_or_notice: 'कोर्ट का नोटिस / समन',
       police_or_agency_notice: 'पुलिस या जांच विभाग का नोटिस',
@@ -505,6 +538,17 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     chooseAnotherBtn: 'दुसरा फोटो निवडा',
     toastReadyFlags: 'तपासणी पूर्ण — {n} संशयास्पद गोष्टी आढळल्या',
     toastReadyClear: 'तपासणी पूर्ण — मोठा धोका दिसला नाही',
+    dockCamera: 'कॅमेरा',
+    dockGallery: 'फोटो निवडा',
+    dockPaste: 'लिंक / मेसेज',
+    tabReport: 'रिपोर्ट',
+    tabXray: 'एक्स-रे',
+    tabVerify: 'खात्री करा',
+    loupeLabel: 'झूम 2.2x',
+    filterAllLabel: 'सर्व',
+    tapToInspectHint: 'मोठे पाहण्यासाठी चौकटीवर टॅप किंवा ड्रॅग करा',
+    scanningStageText: 'सत्य पत्र एक्स-रे तपासणी सुरू आहे...',
+    newScanBtn: 'नवीन तपासणी',
     documentTypes: {
       court_summons_or_notice: 'कोर्टाची नोटीस / समन्स',
       police_or_agency_notice: 'पोलीस किंवा तपास यंत्रणेची नोटीस',
