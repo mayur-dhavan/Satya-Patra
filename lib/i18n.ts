@@ -86,6 +86,16 @@ export interface UiDictionary {
   shareSafetyFooter: string;
   officialCheckHeading: string;
   neverDoHeading: string;
+  tabImageMode: string;
+  tabTextMode: string;
+  textInputLabel: string;
+  textInputPlaceholder: string;
+  inspectTextBtn: string;
+  textSamplesHeading: string;
+  presetTextBankUrl: string;
+  presetTextChallanUrl: string;
+  textEmptyError: string;
+  loadingRenderingText: string;
   documentTypes: Record<string, string>;
   languages: Record<string, string>;
   identifierKinds: Record<string, string>;
@@ -95,20 +105,20 @@ export interface UiDictionary {
 
 export const I18N: Record<UiLanguage, UiDictionary> = {
   en: {
-    brandTitle: 'Notice X-Ray',
+    brandTitle: 'Satya Patra',
     clearBtn: 'Clear',
     langSelectLabel: 'Interface language',
-    introTitle: 'Inspect suspicious notices and messages',
+    introTitle: 'Inspect suspicious notices, messages, and links',
     introSubtitle:
-      'Upload a photo or screenshot of a notice, challan, bill, or message. Only visible content is reported; this tool never certifies whether a document is genuine.',
-    uploadHeading: 'Choose or drop a notice image',
+      'Upload a photo or paste an SMS, WhatsApp message, or URL. Only visible content is reported; this tool never certifies whether a document or link is genuine.',
+    uploadHeading: 'Choose a photo or paste a message / URL',
     uploadHint:
-      'Resized in your browser to max 1600 px (JPEG 0.85) before inspection. Supports English, Hindi, and Marathi (Devanagari).',
+      'Photos are resized in your browser to max 1600 px (JPEG 0.85). Supports English, Hindi, and Marathi.',
     selectImageBtn: 'Select Image',
     trySampleBtn: 'Try Sample Notice',
     loadingDefault: 'Resizing image and running inspection...',
     loadingResizing: 'Resizing image in browser...',
-    loadingSending: 'Sending resized image to /api/xray...',
+    loadingSending: 'Analyzing with Satya Patra...',
     loadingSample: 'Generating sample notice...',
     errorDefault: 'Unable to inspect image.',
     retryBtn: 'Retry',
@@ -151,7 +161,7 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     traceOutputLabel: 'Output',
     traceTokensUnit: 'tok',
     footerDisclaimer:
-      'Notice X-Ray reports only what is visible in the uploaded image and never confirms document authenticity.',
+      'Satya Patra reports only what is visible in the uploaded image and never confirms document authenticity.',
     flagLabelPrefix: 'Flag',
     redFlagCategoryPrefix: 'Red flag',
     keyFactCategoryPrefix: 'Key detail',
@@ -182,6 +192,17 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     shareSafetyFooter: 'Never pay to a personal UPI or share OTP/screen. Verify directly or call 1930.',
     officialCheckHeading: 'Verify on Official Portals & Helplines',
     neverDoHeading: 'What Real Agencies Never Do',
+    tabImageMode: 'Photo / Screenshot',
+    tabTextMode: 'Paste Text / URL',
+    textInputLabel: 'Paste suspicious SMS, WhatsApp message, or URL',
+    textInputPlaceholder:
+      'Example: Urgent! Your SBI KYC expired. Update immediately at http://sbi-kyc-verify.top/login or account will freeze today.',
+    inspectTextBtn: 'Inspect Text / URL',
+    textSamplesHeading: 'Try a suspicious message or URL:',
+    presetTextBankUrl: 'Fake Bank URL SMS',
+    presetTextChallanUrl: 'Malicious APK / Challan Link',
+    textEmptyError: 'Please paste a message or URL to inspect.',
+    loadingRenderingText: 'Preparing message card for inspection...',
     documentTypes: {
       court_summons_or_notice: 'Court summons or notice',
       police_or_agency_notice: 'Police or agency notice',
@@ -225,15 +246,15 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     },
   },
   hi: {
-    brandTitle: 'Notice X-Ray',
+    brandTitle: 'Satya Patra',
     clearBtn: 'हटाएं',
     langSelectLabel: 'भाषा चुनें',
-    introTitle: 'नोटिस या मैसेज की जांच करें',
+    introTitle: 'नोटिस, मैसेज या लिंक की जांच करें',
     introSubtitle:
-      'किसी भी नोटिस, चालान, बिजली बिल या मैसेज की फोटो डालें। फोटो में जो लिखा है वही दिखेगा — यह ऐप नहीं बताता कि नोटिस असली है या नकली।',
-    uploadHeading: 'नोटिस की फोटो चुनें या यहाँ डालें',
+      'किसी भी नोटिस, बिल या मैसेज की फोटो डालें — या संदिग्ध SMS/लिंक पेस्ट करें। यह ऐप नहीं बताता कि कागज़ या लिंक असली है या नकली।',
+    uploadHeading: 'फोटो चुनें या मैसेज / लिंक डालें',
     uploadHint:
-      'अंग्रेज़ी, हिंदी और मराठी — तीनों भाषाओं के नोटिस पढ़ सकता है।',
+      'अंग्रेज़ी, हिंदी और मराठी — तीनों भाषाओं के नोटिस, मैसेज और लिंक पढ़ सकता है।',
     selectImageBtn: 'फोटो चुनें',
     trySampleBtn: 'उदाहरण नोटिस देखें',
     loadingDefault: 'फोटो की जांच हो रही है...',
@@ -281,7 +302,7 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     traceOutputLabel: 'आउटपुट',
     traceTokensUnit: 'टोकन',
     footerDisclaimer:
-      'Notice X-Ray सिर्फ फोटो में दिखने वाली बातें बताता है। यह नहीं बताता कि कोई कागज़ असली है या नकली।',
+      'Satya Patra (सत्य पत्र) सिर्फ फोटो में दिखने वाली बातें बताता है। यह नहीं बताता कि कोई कागज़ असली है या नकली।',
     flagLabelPrefix: 'खतरा',
     redFlagCategoryPrefix: 'खतरे की बात',
     keyFactCategoryPrefix: 'मुख्य जानकारी',
@@ -312,6 +333,17 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     shareSafetyFooter: 'किसी निजी UPI पर पैसे न भेजें और OTP या स्क्रीन शेयर न करें। जांच के लिए 1930 पर कॉल करें।',
     officialCheckHeading: 'सरकारी पोर्टल और हेल्पलाइन से जांचें',
     neverDoHeading: 'असली अधिकारी यह कभी नहीं करते',
+    tabImageMode: 'फोटो / स्क्रीनशॉट',
+    tabTextMode: 'मैसेज / लिंक जांचें',
+    textInputLabel: 'संदिग्ध SMS, WhatsApp मैसेज या लिंक यहाँ डालें',
+    textInputPlaceholder:
+      'उदाहरण: आपका SBI खाता आज बंद होगा। तुरंत लिंक पर KYC करें http://sbi-kyc-verify.top/login',
+    inspectTextBtn: 'मैसेज / लिंक जांचें',
+    textSamplesHeading: 'या इनमें से कोई उदाहरण जांचें:',
+    presetTextBankUrl: 'नकली बैंक लिंक SMS',
+    presetTextChallanUrl: 'नकली चालान / APK लिंक',
+    textEmptyError: 'कृपया जांच करने के लिए कोई मैसेज या लिंक डालें।',
+    loadingRenderingText: 'मैसेज जांच के लिए तैयार हो रहा है...',
     documentTypes: {
       court_summons_or_notice: 'कोर्ट का नोटिस / समन',
       police_or_agency_notice: 'पुलिस या जांच विभाग का नोटिस',
@@ -355,15 +387,15 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     },
   },
   mr: {
-    brandTitle: 'Notice X-Ray',
+    brandTitle: 'Satya Patra',
     clearBtn: 'काढा',
     langSelectLabel: 'भाषा निवडा',
-    introTitle: 'आलेली नोटीस किंवा मेसेज तपासा',
+    introTitle: 'आलेली नोटीस, मेसेज किंवा लिंक तपासा',
     introSubtitle:
-      'कोणत्याही नोटीस, चलन, वीज बिल किंवा मेसेजचा फोटो टाका. फोटोमध्ये जे दिसते तेच इथे सांगितले जाते — कागदपत्र खरे की खोटे हे हे अ‍ॅप ठरवत नाही.',
-    uploadHeading: 'नोटीसचा फोटो निवडा किंवा इथे टाका',
+      'कोणत्याही नोटीस, बिल किंवा मेसेजचा फोटो टाका — किंवा संशयास्पद SMS/लिंक पेस्ट करा. कागदपत्र किंवा लिंक खरी की खोटी हे हे अ‍ॅप ठरवत नाही.',
+    uploadHeading: 'फोटो निवडा किंवा मेसेज / लिंक टाका',
     uploadHint:
-      'इंग्रजी, हिंदी आणि मराठी — तिन्ही भाषांतील नोटीस वाचता येतात.',
+      'इंग्रजी, हिंदी आणि मराठी — तिन्ही भाषांतील नोटीस, मेसेज आणि लिंक वाचता येतात.',
     selectImageBtn: 'फोटो निवडा',
     trySampleBtn: 'नमुना नोटीस पहा',
     loadingDefault: 'फोटो तपासला जात आहे...',
@@ -411,7 +443,7 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     traceOutputLabel: 'आउटपुट',
     traceTokensUnit: 'टोकन',
     footerDisclaimer:
-      'Notice X-Ray फक्त फोटोमध्ये दिसणारी माहिती सांगते. कागदपत्र खरे आहे की खोटे हे सांगत नाही.',
+      'Satya Patra (सत्य पत्र) फक्त फोटोमध्ये दिसणारी माहिती सांगते. कागदपत्र खरे आहे की खोटे हे सांगत नाही.',
     flagLabelPrefix: 'धोका',
     redFlagCategoryPrefix: 'धोक्याची गोष्ट',
     keyFactCategoryPrefix: 'मुख्य तपशील',
@@ -442,6 +474,17 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     shareSafetyFooter: 'खाजगी UPI वर पैसे पाठवू नका आणि OTP किंवा स्क्रीन शेअर करू नका. खात्रीसाठी 1930 वर कॉल करा.',
     officialCheckHeading: 'अधिकृत पोर्टल आणि हेल्पलाइनवर तपासा',
     neverDoHeading: 'खरे सरकारी अधिकारी हे कधीच करत नाहीत',
+    tabImageMode: 'फोटो / स्क्रीनशॉट',
+    tabTextMode: 'मेसेज / लिंक तपासा',
+    textInputLabel: 'संशयास्पद SMS, WhatsApp मेसेज किंवा लिंक इथे पेस्ट करा',
+    textInputPlaceholder:
+      'उदाहरण: तुमचे SBI खाते आज बंद होईल. लगेच या लिंकवर क्लिक करा http://sbi-kyc-verify.top/login',
+    inspectTextBtn: 'मेसेज / लिंक तपासा',
+    textSamplesHeading: 'किंवा यापैकी एक नमुना तपासा:',
+    presetTextBankUrl: 'बनावट बँक लिंक SMS',
+    presetTextChallanUrl: 'बनावट चलन / APK लिंक',
+    textEmptyError: 'कृपया तपासण्यासाठी कोणताही मेसेज किंवा लिंक टाका.',
+    loadingRenderingText: 'मेसेज तपासणीसाठी तयार होत आहे...',
     documentTypes: {
       court_summons_or_notice: 'कोर्टाची नोटीस / समन्स',
       police_or_agency_notice: 'पोलीस किंवा तपास यंत्रणेची नोटीस',

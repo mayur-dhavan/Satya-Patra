@@ -43,6 +43,33 @@ test('validateXrayPayload rejects invalid mimeType or empty image', () => {
   if (!badMime.ok) assert.equal(badMime.status, 400);
 });
 
+test('validateXrayPayload accepts text/URL payloads with or without an image', () => {
+  const textOnly = validateXrayPayload({
+    text: 'Urgent: verify KYC at http://sbi-kyc-update.top/login',
+  });
+  assert.equal(textOnly.ok, true);
+  if (textOnly.ok) {
+    assert.equal(textOnly.data.image, undefined);
+    assert.equal(textOnly.data.text, 'Urgent: verify KYC at http://sbi-kyc-update.top/login');
+  }
+
+  const validB64 = Buffer.from('card image').toString('base64');
+  const both = validateXrayPayload({
+    image: validB64,
+    mimeType: 'image/jpeg',
+    text: 'http://fake-challan.apk',
+  });
+  assert.equal(both.ok, true);
+  if (both.ok) {
+    assert.equal(both.data.image, validB64);
+    assert.equal(both.data.text, 'http://fake-challan.apk');
+  }
+
+  const tooLong = validateXrayPayload({ text: 'a'.repeat(20001) });
+  assert.equal(tooLong.ok, false);
+  if (!tooLong.ok) assert.equal(tooLong.status, 413);
+});
+
 test('normalizeBox2d clamps values to 0-1000 and orders inverted coordinates', () => {
   assert.deepEqual(normalizeBox2d([800, 900, 100, 200]), [100, 200, 800, 900]);
   assert.deepEqual(normalizeBox2d([-50, 1200, 500.6, 20.4]), [0, 20, 501, 1000]);

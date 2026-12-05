@@ -55,7 +55,7 @@ test('pickLocalizedField resolves uiLang with clean fallbacks', () => {
 
 test('buildPdfFilename formats deterministic sanitized PDF filename', () => {
   const filename = buildPdfFilename(SAMPLE_RESULT, new Date('2026-11-30T08:00:00Z'));
-  assert.equal(filename, 'notice-xray-police_or_agency_notice-2026-11-30.pdf');
+  assert.equal(filename, 'satya-patra-police_or_agency_notice-2026-11-30.pdf');
 });
 
 test('buildPdfReportModel produces localized report sections in English, Hindi, and Marathi', () => {

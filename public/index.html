@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Notice X-Ray — Inspect Notices &amp; Messages</title>
+    <title>Satya Patra — Inspect Notices &amp; Messages</title>
     <meta
       name="description"
       content="Examine notices and messages received in India. Highlights visible red flags, key facts, and reference numbers."
@@ -239,7 +239,21 @@
 
       .upload-card.is-compact .upload-icon,
       .upload-card.is-compact .upload-hint,
-      .upload-card.is-compact .samples-strip {
+      .upload-card.is-compact .samples-strip,
+      .upload-card.is-compact .input-mode-tabs,
+      .upload-card.is-compact .text-input-panel {
+        display: none !important;
+      }
+
+      .upload-card.is-compact .image-input-panel {
+        display: block !important;
+      }
+
+      .upload-card.is-compact .compact-text-switch {
+        display: inline-flex;
+      }
+
+      .compact-text-switch {
         display: none;
       }
 
@@ -272,9 +286,40 @@
       }
 
       .upload-hint {
-        margin: 0 0 18px;
+        margin: 0 0 16px;
         font-size: 13px;
         color: var(--text-muted);
+      }
+
+      .input-mode-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+      }
+
+      .input-mode-tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+      }
+
+      .input-mode-tab.is-active {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
       }
 
       .upload-controls {
@@ -283,6 +328,63 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
+      }
+
+      .text-input-panel {
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      .text-input-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .text-input-area {
+        width: 100%;
+        min-height: 112px;
+        padding: 12px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.5;
+        resize: vertical;
+      }
+
+      .text-input-area:focus {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 1px;
+        background: var(--bg-surface);
+      }
+
+      .text-input-actions {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .text-samples-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .text-samples-heading {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
       }
 
       .sr-only-input {
@@ -1288,7 +1390,7 @@
     <div class="app-shell">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="/" class="brand">Notice X-Ray</a>
+          <a href="/" id="brand-link" class="brand">Satya Patra</a>
           <div class="topbar-actions">
             <select id="lang-select" class="lang-select" aria-label="Interface language" data-testid="lang-select">
               <option value="en">English</option>
@@ -1324,51 +1426,117 @@
               <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
           </div>
-          <h2 id="upload-heading" class="upload-heading">Choose or drop a notice image</h2>
+          <h2 id="upload-heading" class="upload-heading">Choose a photo or paste a message / URL</h2>
           <p id="upload-hint" class="upload-hint">
-            Resized in your browser to max 1600 px (JPEG 0.85) before inspection. Supports English,
-            Hindi, and Marathi (Devanagari).
+            Photos are resized in your browser to max 1600 px (JPEG 0.85). Supports English, Hindi,
+            and Marathi.
           </p>
-          <div class="upload-controls">
-            <label for="file-input" id="select-image-label" class="btn btn-primary">
-              Select Image
-            </label>
-            <input
-              id="file-input"
-              class="sr-only-input"
-              type="file"
-              accept="image/*"
-            />
-            <label for="camera-input" id="take-photo-label" class="btn btn-secondary">
-              Take Photo
-            </label>
-            <input
-              id="camera-input"
-              class="sr-only-input"
-              type="file"
-              accept="image/*"
-              capture="environment"
-            />
+
+          <div class="input-mode-tabs" role="tablist" aria-label="Input method">
+            <button
+              type="button"
+              id="tab-image-btn"
+              class="input-mode-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-testid="tab-image-btn"
+            >
+              Photo / Screenshot
+            </button>
+            <button
+              type="button"
+              id="tab-text-btn"
+              class="input-mode-tab"
+              role="tab"
+              aria-selected="false"
+              data-testid="tab-text-btn"
+            >
+              Paste Text / URL
+            </button>
           </div>
 
-          <div class="samples-strip">
-            <p id="samples-heading" class="samples-heading">Or try a realistic example:</p>
-            <div class="samples-grid">
-              <button type="button" id="sample-btn" class="preset-btn" data-preset="digital_arrest">
-                <span class="preset-dot red" aria-hidden="true"></span>
-                <span id="preset-digital-label">Digital Arrest Notice</span>
+          <div id="image-panel" class="image-input-panel">
+            <div class="upload-controls">
+              <label for="file-input" id="select-image-label" class="btn btn-primary">
+                Select Image
+              </label>
+              <input
+                id="file-input"
+                class="sr-only-input"
+                type="file"
+                accept="image/*"
+              />
+              <label for="camera-input" id="take-photo-label" class="btn btn-secondary">
+                Take Photo
+              </label>
+              <input
+                id="camera-input"
+                class="sr-only-input"
+                type="file"
+                accept="image/*"
+                capture="environment"
+              />
+              <button
+                type="button"
+                id="compact-text-btn"
+                class="btn btn-secondary compact-text-switch"
+              >
+                Paste Text / URL
               </button>
-              <button type="button" id="preset-electricity-btn" class="preset-btn" data-preset="electricity">
-                <span class="preset-dot amber" aria-hidden="true"></span>
-                <span id="preset-electricity-label">Electricity Cut Threat</span>
-              </button>
-              <button type="button" id="preset-challan-btn" class="preset-btn" data-preset="challan">
-                <span class="preset-dot amber" aria-hidden="true"></span>
-                <span id="preset-challan-label">Fake e-Challan</span>
-              </button>
-              <button type="button" id="preset-bank-btn" class="preset-btn" data-preset="bank_kyc">
-                <span class="preset-dot red" aria-hidden="true"></span>
-                <span id="preset-bank-label">Bank KYC Freeze</span>
+            </div>
+
+            <div class="samples-strip">
+              <p id="samples-heading" class="samples-heading">Or try a realistic example:</p>
+              <div class="samples-grid">
+                <button type="button" id="sample-btn" class="preset-btn" data-preset="digital_arrest">
+                  <span class="preset-dot red" aria-hidden="true"></span>
+                  <span id="preset-digital-label">Digital Arrest Notice</span>
+                </button>
+                <button type="button" id="preset-electricity-btn" class="preset-btn" data-preset="electricity">
+                  <span class="preset-dot amber" aria-hidden="true"></span>
+                  <span id="preset-electricity-label">Electricity Cut Threat</span>
+                </button>
+                <button type="button" id="preset-challan-btn" class="preset-btn" data-preset="challan">
+                  <span class="preset-dot amber" aria-hidden="true"></span>
+                  <span id="preset-challan-label">Fake e-Challan</span>
+                </button>
+                <button type="button" id="preset-bank-btn" class="preset-btn" data-preset="bank_kyc">
+                  <span class="preset-dot red" aria-hidden="true"></span>
+                  <span id="preset-bank-label">Bank KYC Freeze</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="text-panel" class="text-input-panel" hidden>
+            <label for="text-input" id="text-input-label" class="text-input-label">
+              Paste suspicious SMS, WhatsApp message, or URL
+            </label>
+            <textarea
+              id="text-input"
+              class="text-input-area"
+              data-testid="text-input"
+              placeholder="Example: Urgent! Your SBI KYC expired. Update immediately at http://sbi-kyc-verify.top/login or account will freeze today."
+            ></textarea>
+            <div class="text-input-actions">
+              <div class="text-samples-row">
+                <span id="text-samples-heading" class="text-samples-heading">Try a suspicious message or URL:</span>
+                <button type="button" id="preset-text-bank-btn" class="preset-btn" data-text-preset="bank_url">
+                  <span class="preset-dot red" aria-hidden="true"></span>
+                  <span id="preset-text-bank-label">Fake Bank URL SMS</span>
+                </button>
+                <button type="button" id="preset-text-challan-btn" class="preset-btn" data-text-preset="challan_url">
+                  <span class="preset-dot amber" aria-hidden="true"></span>
+                  <span id="preset-text-challan-label">Malicious APK / Challan Link</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                id="inspect-text-btn"
+                class="btn btn-primary"
+                data-testid="inspect-text-btn"
+              >
+                Inspect Text / URL
               </button>
             </div>
           </div>
@@ -1578,7 +1746,7 @@
       </main>
 
       <footer id="footer-disclaimer" class="footer">
-        Notice X-Ray reports only what is visible in the uploaded image and never confirms document
+        Satya Patra reports only what is visible in the uploaded image and never confirms document
         authenticity.
       </footer>
     </div>
@@ -1669,6 +1837,7 @@
           qrSelectedIndex: 0,
           qrMode: 'lookup',
           qrPayload: '',
+          inputMode: 'image',
         };
 
         function dict() {
@@ -1681,11 +1850,25 @@
 
         // DOM references
         const langSelect = document.getElementById('lang-select');
+        const brandLink = document.getElementById('brand-link');
         const introTitle = document.getElementById('intro-title');
         const introSubtitle = document.getElementById('intro-subtitle');
         const uploadArea = document.getElementById('upload-area');
         const uploadHeading = document.getElementById('upload-heading');
         const uploadHint = document.getElementById('upload-hint');
+        const tabImageBtn = document.getElementById('tab-image-btn');
+        const tabTextBtn = document.getElementById('tab-text-btn');
+        const imagePanel = document.getElementById('image-panel');
+        const textPanel = document.getElementById('text-panel');
+        const compactTextBtn = document.getElementById('compact-text-btn');
+        const textInputLabel = document.getElementById('text-input-label');
+        const textInput = document.getElementById('text-input');
+        const textSamplesHeading = document.getElementById('text-samples-heading');
+        const presetTextBankBtn = document.getElementById('preset-text-bank-btn');
+        const presetTextChallanBtn = document.getElementById('preset-text-challan-btn');
+        const presetTextBankLabel = document.getElementById('preset-text-bank-label');
+        const presetTextChallanLabel = document.getElementById('preset-text-challan-label');
+        const inspectTextBtn = document.getElementById('inspect-text-btn');
         const selectImageLabel = document.getElementById('select-image-label');
         const fileInput = document.getElementById('file-input');
         const takePhotoLabel = document.getElementById('take-photo-label');
@@ -1700,6 +1883,7 @@
         const presetChallanLabel = document.getElementById('preset-challan-label');
         const presetBankLabel = document.getElementById('preset-bank-label');
         const presetButtons = [sampleBtn, presetElectricityBtn, presetChallanBtn, presetBankBtn];
+        const textPresetButtons = [presetTextBankBtn, presetTextChallanBtn];
         const resetBtn = document.getElementById('reset-btn');
         const loadingBanner = document.getElementById('loading-banner');
         const loadingText = document.getElementById('loading-text');
@@ -1780,7 +1964,12 @@
           loadingText.textContent = message || (d ? d.loadingDefault : 'Loading...');
           fileInput.disabled = isLoading;
           cameraInput.disabled = isLoading;
+          textInput.disabled = isLoading;
+          inspectTextBtn.disabled = isLoading;
           presetButtons.forEach(function (b) {
+            b.disabled = isLoading;
+          });
+          textPresetButtons.forEach(function (b) {
             b.disabled = isLoading;
           });
           retryBtn.disabled = isLoading;
@@ -2521,12 +2710,24 @@
           const d = dict();
           if (!d) return;
 
+          if (brandLink) {
+            brandLink.textContent = d.brandTitle;
+          }
           langSelect.setAttribute('aria-label', d.langSelectLabel);
           resetBtn.textContent = d.clearBtn;
           introTitle.textContent = d.introTitle;
           introSubtitle.textContent = d.introSubtitle;
           uploadHeading.textContent = d.uploadHeading;
           uploadHint.textContent = d.uploadHint;
+          tabImageBtn.textContent = d.tabImageMode;
+          tabTextBtn.textContent = d.tabTextMode;
+          compactTextBtn.textContent = d.tabTextMode;
+          textInputLabel.textContent = d.textInputLabel;
+          textInput.placeholder = d.textInputPlaceholder;
+          inspectTextBtn.textContent = d.inspectTextBtn;
+          textSamplesHeading.textContent = d.textSamplesHeading;
+          presetTextBankLabel.textContent = d.presetTextBankUrl;
+          presetTextChallanLabel.textContent = d.presetTextChallanUrl;
           selectImageLabel.textContent = d.selectImageBtn;
           takePhotoLabel.textContent = d.takePhotoBtn;
           samplesHeading.textContent = d.samplesHeading;
@@ -2586,14 +2787,18 @@
           setLoading(true, d ? d.loadingSending : 'Sending resized image to /api/xray...');
 
           try {
+            const requestBody = {
+              image: resized.base64,
+              mimeType: resized.mimeType,
+            };
+            if (resized.text) {
+              requestBody.text = resized.text;
+            }
             const resp = await fetch('/api/xray', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               redirect: 'manual',
-              body: JSON.stringify({
-                image: resized.base64,
-                mimeType: resized.mimeType,
-              }),
+              body: JSON.stringify(requestBody),
             });
 
             if (resp.type === 'opaqueredirect' || (resp.status >= 300 && resp.status < 400)) {
@@ -2814,7 +3019,164 @@
           }
         }
 
+        function switchInputMode(mode) {
+          state.inputMode = mode === 'text' ? 'text' : 'image';
+          const isText = state.inputMode === 'text';
+          tabImageBtn.classList.toggle('is-active', !isText);
+          tabImageBtn.setAttribute('aria-selected', !isText ? 'true' : 'false');
+          tabTextBtn.classList.toggle('is-active', isText);
+          tabTextBtn.setAttribute('aria-selected', isText ? 'true' : 'false');
+          imagePanel.hidden = isText;
+          textPanel.hidden = !isText;
+        }
+
+        function createTextNoticeImage(rawText) {
+          const width = 960;
+          const padX = 64;
+          const maxLineWidth = width - padX * 2 - 16;
+          const tempCanvas = document.createElement('canvas');
+          tempCanvas.width = width;
+          tempCanvas.height = 400;
+          const tctx = tempCanvas.getContext('2d');
+          // Measure with the widest font used (monospace for URLs) so long URLs never clip
+          tctx.font = '600 23px "IBM Plex Mono", "Noto Sans Devanagari", monospace';
+
+          const wrappedLines = [];
+          const paragraphs = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+          paragraphs.forEach(function (para) {
+            if (!para.trim()) {
+              wrappedLines.push('');
+              return;
+            }
+            const words = para.split(/\s+/);
+            let current = '';
+            words.forEach(function (word) {
+              if (!word) return;
+              const candidate = current ? current + ' ' + word : word;
+              if (tctx.measureText(candidate).width <= maxLineWidth) {
+                current = candidate;
+                return;
+              }
+              if (current) {
+                wrappedLines.push(current);
+                current = '';
+              }
+              if (tctx.measureText(word).width <= maxLineWidth) {
+                current = word;
+                return;
+              }
+              // Break long URLs across lines cleanly without clipping
+              let slice = '';
+              for (let i = 0; i < word.length; i += 1) {
+                const nextSlice = slice + word[i];
+                if (tctx.measureText(nextSlice).width > maxLineWidth && slice) {
+                  wrappedLines.push(slice);
+                  slice = word[i];
+                } else {
+                  slice = nextSlice;
+                }
+              }
+              current = slice;
+            });
+            if (current) {
+              wrappedLines.push(current);
+            }
+          });
+
+          const lineHeight = 38;
+          const bodyTop = 165;
+          const height = Math.max(540, Math.min(1560, bodyTop + wrappedLines.length * lineHeight + 90));
+
+          const card = document.createElement('canvas');
+          card.width = width;
+          card.height = height;
+          const cctx = card.getContext('2d');
+
+          cctx.fillStyle = '#F8FAFC';
+          cctx.fillRect(0, 0, width, height);
+
+          cctx.fillStyle = '#FFFFFF';
+          cctx.fillRect(32, 32, width - 64, height - 64);
+          cctx.strokeStyle = '#CBD5E1';
+          cctx.lineWidth = 3;
+          cctx.strokeRect(32, 32, width - 64, height - 64);
+
+          cctx.fillStyle = '#0F172A';
+          cctx.fillRect(32, 32, width - 64, 72);
+          cctx.fillStyle = '#FFFFFF';
+          cctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+          cctx.fillText('SUBMITTED MESSAGE / URL FOR INSPECTION', padX, 76);
+
+          let y = bodyTop;
+          wrappedLines.forEach(function (line) {
+            if (y > height - 64) return;
+            const looksLikeUrl = /https?:\/\/|www\.|\.top\/|\.xyz\/|\.apk\b|\.click\b/i.test(line);
+            cctx.fillStyle = looksLikeUrl ? '#B91C1C' : '#0F172A';
+            cctx.font = looksLikeUrl
+              ? '600 23px "IBM Plex Mono", "Noto Sans Devanagari", monospace'
+              : '25px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
+            cctx.fillText(line, padX, y);
+            y += lineHeight;
+          });
+
+          return card;
+        }
+
+        function triggerTextInspection(overrideText) {
+          const d = dict();
+          if (state.loading) return;
+          const rawText = (typeof overrideText === 'string' ? overrideText : textInput.value || '').trim();
+          if (!rawText) {
+            showError(d ? d.textEmptyError : 'Please paste a message or URL to inspect.');
+            return;
+          }
+          if (typeof overrideText === 'string') {
+            textInput.value = overrideText;
+          }
+          hideError();
+          setLoading(true, d ? d.loadingRenderingText : 'Preparing message card for inspection...');
+          try {
+            const cardCanvas = createTextNoticeImage(rawText);
+            const resized = resizeImageToJpeg(cardCanvas);
+            resized.text = rawText;
+            runXrayPayload(resized);
+          } catch (err) {
+            setLoading(false);
+            showError(err instanceof Error ? err.message : (d ? d.errorDefault : 'Failed to inspect text.'));
+          }
+        }
+
         // Event wiring
+        tabImageBtn.addEventListener('click', function () {
+          switchInputMode('image');
+        });
+
+        tabTextBtn.addEventListener('click', function () {
+          switchInputMode('text');
+          textInput.focus();
+        });
+
+        compactTextBtn.addEventListener('click', function () {
+          uploadArea.classList.remove('is-compact');
+          switchInputMode('text');
+          textInput.focus();
+        });
+
+        inspectTextBtn.addEventListener('click', function () {
+          triggerTextInspection();
+        });
+
+        textPresetButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const kind = btn.dataset.textPreset;
+            const sampleText =
+              kind === 'challan_url'
+                ? 'TRAFFIC E-CHALLAN ALERT: Your vehicle MH12AB4521 has an unpaid fine of Rs. 2,500 (Challan #MH122026998412). Download mParivahan_Challan_v2.apk within 3 hours or RC will be suspended: http://parivahan-challan-pay.xyz/mParivahan_v2.apk'
+                : 'DEAR SBI CUSTOMER: Your bank account & PAN KYC has expired today. Your account will be blocked at 6:00 PM. Update KYC immediately here: http://sbi-kyc-update-alert.top/login?ref=KYC8821 or call officer +91 97654 32109.';
+            triggerTextInspection(sampleText);
+          });
+        });
+
         fileInput.addEventListener('change', function (evt) {
           const file = evt.target.files && evt.target.files[0];
           if (file) {
@@ -2936,6 +3298,7 @@
           state.qrIdentifiers = [];
           state.qrSelectedIndex = 0;
           state.qrPayload = '';
+          textInput.value = '';
           qrLookupCard.hidden = true;
           workspace.hidden = true;
           unreadableBanner.hidden = true;

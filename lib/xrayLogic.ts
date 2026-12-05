@@ -19,10 +19,11 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 
 const MAX_DECODED_BYTES = 15 * 1024 * 1024;
+const MAX_TEXT_CHARS = 20000;
 const BASE64_REGEX = /^[A-Za-z0-9+/]+={0,2}$/;
 
 export type PayloadValidationResult =
-  | { ok: true; data: { image: string; mimeType: string } }
+  | { ok: true; data: { image?: string; mimeType?: string; text?: string } }
   | { ok: false; status: number; error: string };
 
 export function validateXrayPayload(body: unknown): PayloadValidationResult {
@@ -33,13 +34,37 @@ export function validateXrayPayload(body: unknown): PayloadValidationResult {
   const record = body as Record<string, unknown>;
   const rawImage = record.image;
   const rawMimeType = record.mimeType;
+  const rawText = record.text;
 
-  if (typeof rawImage !== 'string' || rawImage.trim().length === 0) {
-    return { ok: false, status: 400, error: 'Missing or empty "image" base64 string.' };
+  const hasImage = typeof rawImage === 'string' && rawImage.trim().length > 0;
+  const text = typeof rawText === 'string' ? rawText.trim() : '';
+  const hasText = text.length > 0;
+
+  if (text.length > MAX_TEXT_CHARS) {
+    return {
+      ok: false,
+      status: 413,
+      error: `Text input exceeds the ${MAX_TEXT_CHARS} character limit.`,
+    };
+  }
+
+  if (!hasImage && !hasText) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Provide an image or a suspicious message / URL to inspect.',
+    };
+  }
+
+  if (!hasImage) {
+    return {
+      ok: true,
+      data: { text },
+    };
   }
 
   let mimeType = typeof rawMimeType === 'string' ? rawMimeType.trim().toLowerCase() : '';
-  let base64Data = rawImage.trim();
+  let base64Data = (rawImage as string).trim();
 
   const dataUrlMatch = base64Data.match(/^data:([^;]+);base64,(.+)$/i);
   if (dataUrlMatch) {
@@ -73,6 +98,7 @@ export function validateXrayPayload(body: unknown): PayloadValidationResult {
     data: {
       image: base64Data,
       mimeType,
+      ...(hasText ? { text } : {}),
     },
   };
 }

@@ -78,7 +78,7 @@ export function buildPdfFilename(result: XrayResult, now: Date = new Date()): st
   const yyyy = String(now.getUTCFullYear());
   const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
   const dd = String(now.getUTCDate()).padStart(2, '0');
-  return `notice-xray-${docSlug || 'report'}-${yyyy}-${mm}-${dd}.pdf`;
+  return `satya-patra-${docSlug || 'report'}-${yyyy}-${mm}-${dd}.pdf`;
 }
 
 export function buildPdfReportModel(
