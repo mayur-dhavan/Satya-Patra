@@ -96,6 +96,11 @@ export interface UiDictionary {
   presetTextChallanUrl: string;
   textEmptyError: string;
   loadingRenderingText: string;
+  previewTitle: string;
+  confirmInspectBtn: string;
+  chooseAnotherBtn: string;
+  toastReadyFlags: string;
+  toastReadyClear: string;
   documentTypes: Record<string, string>;
   languages: Record<string, string>;
   identifierKinds: Record<string, string>;
@@ -203,6 +208,11 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     presetTextChallanUrl: 'Malicious APK / Challan Link',
     textEmptyError: 'Please paste a message or URL to inspect.',
     loadingRenderingText: 'Preparing message card for inspection...',
+    previewTitle: 'Ready to inspect',
+    confirmInspectBtn: 'Inspect This Image',
+    chooseAnotherBtn: 'Choose Another',
+    toastReadyFlags: 'Inspection ready — {n} warning(s) highlighted',
+    toastReadyClear: 'Inspection ready — no major scam signs found',
     documentTypes: {
       court_summons_or_notice: 'Court summons or notice',
       police_or_agency_notice: 'Police or agency notice',
@@ -344,6 +354,11 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     presetTextChallanUrl: 'नकली चालान / APK लिंक',
     textEmptyError: 'कृपया जांच करने के लिए कोई मैसेज या लिंक डालें।',
     loadingRenderingText: 'मैसेज जांच के लिए तैयार हो रहा है...',
+    previewTitle: 'जांच के लिए तैयार',
+    confirmInspectBtn: 'इस फोटो की जांच करें',
+    chooseAnotherBtn: 'दूसरी फोटो चुनें',
+    toastReadyFlags: 'जांच पूरी हुई — {n} संदिग्ध बातें मिलीं',
+    toastReadyClear: 'जांच पूरी हुई — कोई बड़ा खतरा नहीं दिखा',
     documentTypes: {
       court_summons_or_notice: 'कोर्ट का नोटिस / समन',
       police_or_agency_notice: 'पुलिस या जांच विभाग का नोटिस',
@@ -485,6 +500,11 @@ export const I18N: Record<UiLanguage, UiDictionary> = {
     presetTextChallanUrl: 'बनावट चलन / APK लिंक',
     textEmptyError: 'कृपया तपासण्यासाठी कोणताही मेसेज किंवा लिंक टाका.',
     loadingRenderingText: 'मेसेज तपासणीसाठी तयार होत आहे...',
+    previewTitle: 'तपासणीसाठी तयार',
+    confirmInspectBtn: 'हा फोटो तपासा',
+    chooseAnotherBtn: 'दुसरा फोटो निवडा',
+    toastReadyFlags: 'तपासणी पूर्ण — {n} संशयास्पद गोष्टी आढळल्या',
+    toastReadyClear: 'तपासणी पूर्ण — मोठा धोका दिसला नाही',
     documentTypes: {
       court_summons_or_notice: 'कोर्टाची नोटीस / समन्स',
       police_or_agency_notice: 'पोलीस किंवा तपास यंत्रणेची नोटीस',

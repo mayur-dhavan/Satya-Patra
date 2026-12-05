@@ -851,6 +851,136 @@
         display: none !important;
       }
 
+      /* Preview before analyze */
+      .upload-card.has-pending-preview .upload-icon,
+      .upload-card.has-pending-preview .upload-heading,
+      .upload-card.has-pending-preview .upload-hint,
+      .upload-card.has-pending-preview .upload-controls,
+      .upload-card.has-pending-preview .samples-strip {
+        display: none !important;
+      }
+
+      .pending-preview-card {
+        max-width: 520px;
+        margin: 4px auto 0;
+        padding: 14px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-canvas);
+        text-align: left;
+      }
+
+      .pending-preview-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .pending-preview-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-primary);
+        flex-shrink: 0;
+      }
+
+      .pending-preview-meta {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .pending-preview-stage {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 10px;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #pending-preview-img {
+        display: block;
+        max-width: 100%;
+        max-height: 290px;
+        width: auto;
+        height: auto;
+        border-radius: 6px;
+        object-fit: contain;
+      }
+
+      .pending-preview-actions {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .pending-preview-actions .btn {
+        width: 100%;
+        padding: 10px 12px;
+      }
+
+      #workspace {
+        scroll-margin-top: 16px;
+      }
+
+      /* Mobile-first ordering: show Verdict & Details first on phones */
+      #report-panel {
+        order: 1;
+      }
+
+      #canvas-panel {
+        order: 2;
+      }
+
+      /* Toast notification */
+      .toast {
+        position: fixed;
+        z-index: 60;
+        bottom: 16px;
+        left: 12px;
+        right: 12px;
+        margin: 0 auto;
+        max-width: 440px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: var(--accent-primary);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 180ms ease, transform 180ms ease;
+        pointer-events: none;
+        text-align: center;
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 640px) {
+        .toast {
+          left: auto;
+          right: 24px;
+          bottom: 24px;
+          margin: 0;
+          max-width: 380px;
+          text-align: left;
+        }
+      }
+
       @media (min-width: 900px) {
         .main {
           padding: 24px 24px 48px;
@@ -865,9 +995,14 @@
           gap: 24px;
         }
 
-        .workspace > .panel:first-child {
+        #canvas-panel {
+          order: 0;
           position: sticky;
           top: 16px;
+        }
+
+        #report-panel {
+          order: 0;
         }
 
         .panel {
@@ -1384,6 +1519,102 @@
           background: var(--bg-canvas);
         }
       }
+
+      @media (max-width: 639px) {
+        .topbar-inner {
+          padding: 10px 12px;
+          gap: 10px;
+        }
+
+        .main {
+          padding: 14px 12px 84px;
+        }
+
+        .intro-band {
+          margin-bottom: 14px;
+        }
+
+        .upload-card {
+          padding: 18px 14px;
+        }
+
+        .upload-card.is-compact {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+          padding: 12px;
+        }
+
+        .upload-card:not(.is-compact) .upload-controls {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .upload-card.is-compact .upload-controls {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+          width: 100%;
+        }
+
+        .upload-card.is-compact .compact-text-switch {
+          grid-column: 1 / -1;
+        }
+
+        .upload-controls .btn {
+          width: 100%;
+          padding: 10px 10px;
+          font-size: 13px;
+        }
+
+        .input-mode-tabs {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .input-mode-tab {
+          padding: 8px 8px;
+          text-align: center;
+          white-space: nowrap;
+        }
+
+        .samples-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .preset-btn {
+          font-size: 12px;
+          padding: 8px 8px;
+        }
+
+        .panel {
+          padding: 14px;
+        }
+
+        #xray-canvas {
+          max-height: 54vh;
+        }
+
+        .action-bar {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .action-bar .btn {
+          width: 100%;
+        }
+
+        .finding-btn {
+          flex-wrap: wrap;
+        }
+
+        .qr-body {
+          justify-content: center;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1485,6 +1716,39 @@
               </button>
             </div>
 
+            <div
+              id="pending-preview-card"
+              class="pending-preview-card"
+              hidden
+              data-testid="pending-preview-card"
+            >
+              <div class="pending-preview-header">
+                <h3 id="pending-preview-title" class="pending-preview-title">Ready to inspect</h3>
+                <span id="pending-preview-meta" class="pending-preview-meta"></span>
+              </div>
+              <div class="pending-preview-stage">
+                <img id="pending-preview-img" alt="Selected image preview" />
+              </div>
+              <div class="pending-preview-actions">
+                <button
+                  type="button"
+                  id="confirm-inspect-btn"
+                  class="btn btn-primary"
+                  data-testid="confirm-inspect-btn"
+                >
+                  Inspect This Image
+                </button>
+                <button
+                  type="button"
+                  id="cancel-preview-btn"
+                  class="btn btn-secondary"
+                  data-testid="cancel-preview-btn"
+                >
+                  Choose Another
+                </button>
+              </div>
+            </div>
+
             <div class="samples-strip">
               <p id="samples-heading" class="samples-heading">Or try a realistic example:</p>
               <div class="samples-grid">
@@ -1562,7 +1826,7 @@
         </div>
 
         <section id="workspace" class="workspace" hidden>
-          <div class="panel">
+          <div id="canvas-panel" class="panel">
             <div class="panel-header">
               <h2 id="annotated-doc-title" class="panel-title">Annotated Document</h2>
               <button
@@ -1615,7 +1879,7 @@
             </div>
           </div>
 
-          <div class="panel">
+          <div id="report-panel" class="panel">
             <div id="verdict-banner" class="verdict-banner" data-testid="verdict-banner">
               <h2 id="verdict-title" class="verdict-title"></h2>
               <p id="verdict-desc" class="verdict-desc"></p>
@@ -1749,6 +2013,7 @@
         Satya Patra reports only what is visible in the uploaded image and never confirms document
         authenticity.
       </footer>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden data-testid="toast"></div>
     </div>
 
     <script src="/vendor/qrcode.js"></script>
@@ -1824,6 +2089,7 @@
         const state = {
           uiLang: 'en',
           imageObj: null,
+          pendingPayload: null,
           lastPayload: null,
           result: null,
           boxes: [],
@@ -1838,6 +2104,7 @@
           qrMode: 'lookup',
           qrPayload: '',
           inputMode: 'image',
+          toastTimer: null,
         };
 
         function dict() {
@@ -1861,6 +2128,13 @@
         const imagePanel = document.getElementById('image-panel');
         const textPanel = document.getElementById('text-panel');
         const compactTextBtn = document.getElementById('compact-text-btn');
+        const pendingPreviewCard = document.getElementById('pending-preview-card');
+        const pendingPreviewTitle = document.getElementById('pending-preview-title');
+        const pendingPreviewMeta = document.getElementById('pending-preview-meta');
+        const pendingPreviewImg = document.getElementById('pending-preview-img');
+        const confirmInspectBtn = document.getElementById('confirm-inspect-btn');
+        const cancelPreviewBtn = document.getElementById('cancel-preview-btn');
+        const toastEl = document.getElementById('toast');
         const textInputLabel = document.getElementById('text-input-label');
         const textInput = document.getElementById('text-input');
         const textSamplesHeading = document.getElementById('text-samples-heading');
@@ -1966,6 +2240,8 @@
           cameraInput.disabled = isLoading;
           textInput.disabled = isLoading;
           inspectTextBtn.disabled = isLoading;
+          confirmInspectBtn.disabled = isLoading;
+          cancelPreviewBtn.disabled = isLoading;
           presetButtons.forEach(function (b) {
             b.disabled = isLoading;
           });
@@ -1973,6 +2249,45 @@
             b.disabled = isLoading;
           });
           retryBtn.disabled = isLoading;
+        }
+
+        function showToast(message) {
+          if (!toastEl || !message) return;
+          if (state.toastTimer) {
+            clearTimeout(state.toastTimer);
+            state.toastTimer = null;
+          }
+          toastEl.textContent = message;
+          toastEl.hidden = false;
+          requestAnimationFrame(function () {
+            toastEl.classList.add('is-visible');
+          });
+          state.toastTimer = setTimeout(function () {
+            toastEl.classList.remove('is-visible');
+            state.toastTimer = setTimeout(function () {
+              toastEl.hidden = true;
+              state.toastTimer = null;
+            }, 220);
+          }, 4200);
+        }
+
+        function showPendingPreview(resized, fileName) {
+          state.pendingPayload = resized;
+          pendingPreviewImg.src = resized.dataUrl;
+          const sizeMeta = resized.width + ' × ' + resized.height + ' px';
+          pendingPreviewMeta.textContent = fileName ? fileName + ' · ' + sizeMeta : sizeMeta;
+          pendingPreviewCard.hidden = false;
+          uploadArea.classList.remove('is-compact');
+          uploadArea.classList.add('has-pending-preview');
+          switchInputMode('image');
+        }
+
+        function clearPendingPreview() {
+          state.pendingPayload = null;
+          pendingPreviewCard.hidden = true;
+          pendingPreviewImg.removeAttribute('src');
+          pendingPreviewMeta.textContent = '';
+          uploadArea.classList.remove('has-pending-preview');
         }
 
         function showError(message) {
@@ -2115,6 +2430,12 @@
           return boxes;
         }
 
+        function rectsOverlapArea(a, b) {
+          const xOverlap = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+          const yOverlap = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+          return xOverlap * yOverlap;
+        }
+
         function drawCanvas() {
           if (!state.imageObj) return;
           const img = state.imageObj;
@@ -2146,23 +2467,26 @@
             ctx.restore();
           }
 
-          const lineScale = Math.max(2, Math.round(Math.max(w, h) / 460));
-          const fontSize = Math.max(11, Math.round(Math.max(w, h) / 76));
+          const lineScale = Math.max(2, Math.round(Math.max(w, h) / 480));
+          const fontSize = Math.max(12, Math.min(26, Math.round(Math.max(w, h) / 72)));
           ctx.font = '600 ' + fontSize + 'px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
           ctx.textBaseline = 'top';
 
-          state.boxes.forEach(function (box) {
+          // Order boxes so active box draws on top
+          const orderedBoxes = state.boxes.slice().sort(function (a, b) {
+            if (a.id === activeId) return 1;
+            if (b.id === activeId) return -1;
+            return 0;
+          });
+
+          const boxRects = [];
+          orderedBoxes.forEach(function (box) {
             const coords = box.box_2d;
             if (!Array.isArray(coords) || coords.length < 4) return;
-            const ymin = coords[0];
-            const xmin = coords[1];
-            const ymax = coords[2];
-            const xmax = coords[3];
-
-            const rx = (xmin / 1000) * w;
-            const ry = (ymin / 1000) * h;
-            const rw = Math.max(2, ((xmax - xmin) / 1000) * w);
-            const rh = Math.max(2, ((ymax - ymin) / 1000) * h);
+            const rx = (coords[1] / 1000) * w;
+            const ry = (coords[0] / 1000) * h;
+            const rw = Math.max(2, ((coords[3] - coords[1]) / 1000) * w);
+            const rh = Math.max(2, ((coords[2] - coords[0]) / 1000) * h);
 
             const palette = COLORS[box.colorKey];
             const isActive = activeId === box.id;
@@ -2171,31 +2495,74 @@
             ctx.fillStyle = isActive && state.spotlight ? 'rgba(255, 255, 255, 0.08)' : palette.fill;
             ctx.fillRect(rx, ry, rw, rh);
 
-            ctx.lineWidth = isActive ? lineScale * 2.2 : lineScale;
+            ctx.lineWidth = isActive ? lineScale * 2.1 : lineScale;
             ctx.strokeStyle = palette.stroke;
             ctx.strokeRect(rx, ry, rw, rh);
+            ctx.restore();
 
-            // Short label tag
-            const padX = Math.round(fontSize * 0.4);
-            const padY = Math.round(fontSize * 0.18);
+            boxRects.push({ box: box, rx: rx, ry: ry, rw: rw, rh: rh, palette: palette });
+          });
+
+          // Pass 2: place non-overlapping label pills cleanly
+          const placedTagRects = [];
+          const padX = Math.round(fontSize * 0.42);
+          const padY = Math.round(fontSize * 0.2);
+
+          boxRects.forEach(function (item) {
+            const box = item.box;
+            const rx = item.rx;
+            const ry = item.ry;
+            const rw = item.rw;
+            const rh = item.rh;
+            const palette = item.palette;
+
             const textMetrics = ctx.measureText(box.shortLabel);
             const tagW = textMetrics.width + padX * 2;
             const tagH = fontSize + padY * 2;
 
-            let tagX = rx;
-            let tagY = ry - tagH;
-            if (tagY < 2) {
-              tagY = ry + 2;
-            }
-            if (tagX + tagW > w - 2) {
-              tagX = Math.max(2, w - tagW - 2);
+            const clampX = function (x) {
+              return Math.max(2, Math.min(x, w - tagW - 2));
+            };
+            const clampY = function (y) {
+              return Math.max(2, Math.min(y, h - tagH - 2));
+            };
+
+            const candidates = [
+              { x: clampX(rx), y: clampY(ry - tagH - 2) },
+              { x: clampX(rx + rw - tagW), y: clampY(ry - tagH - 2) },
+              { x: clampX(rx), y: clampY(ry + rh + 2) },
+              { x: clampX(rx + rw - tagW), y: clampY(ry + rh + 2) },
+              { x: clampX(rx + 2), y: clampY(ry + 2) },
+              { x: clampX(rx), y: clampY(ry - tagH * 2 - 4) },
+              { x: clampX(rx), y: clampY(ry + rh + tagH + 4) },
+            ];
+
+            let chosen = candidates[0];
+            let bestOverlap = Infinity;
+            for (let i = 0; i < candidates.length; i += 1) {
+              const cand = { x: candidates[i].x, y: candidates[i].y, w: tagW, h: tagH };
+              let totalOverlap = 0;
+              for (let j = 0; j < placedTagRects.length; j += 1) {
+                totalOverlap += rectsOverlapArea(cand, placedTagRects[j]);
+              }
+              if (totalOverlap === 0) {
+                chosen = candidates[i];
+                bestOverlap = 0;
+                break;
+              }
+              if (totalOverlap < bestOverlap) {
+                bestOverlap = totalOverlap;
+                chosen = candidates[i];
+              }
             }
 
+            placedTagRects.push({ x: chosen.x - 2, y: chosen.y - 2, w: tagW + 4, h: tagH + 4 });
+
+            ctx.save();
             ctx.fillStyle = palette.tag;
-            ctx.fillRect(tagX, tagY, tagW, tagH);
-
+            ctx.fillRect(chosen.x, chosen.y, tagW, tagH);
             ctx.fillStyle = '#FFFFFF';
-            ctx.fillText(box.shortLabel, tagX + padX, tagY + padY);
+            ctx.fillText(box.shortLabel, chosen.x + padX, chosen.y + padY);
             ctx.restore();
           });
         }
@@ -2722,6 +3089,9 @@
           tabImageBtn.textContent = d.tabImageMode;
           tabTextBtn.textContent = d.tabTextMode;
           compactTextBtn.textContent = d.tabTextMode;
+          pendingPreviewTitle.textContent = d.previewTitle;
+          confirmInspectBtn.textContent = d.confirmInspectBtn;
+          cancelPreviewBtn.textContent = d.chooseAnotherBtn;
           textInputLabel.textContent = d.textInputLabel;
           textInput.placeholder = d.textInputPlaceholder;
           inspectTextBtn.textContent = d.inspectTextBtn;
@@ -2839,6 +3209,7 @@
             state.selectedId = state.boxes.length > 0 ? state.boxes[0].id : null;
             state.hoveredId = null;
 
+            clearPendingPreview();
             workspace.hidden = false;
             resetBtn.hidden = false;
             uploadArea.classList.add('is-compact');
@@ -2848,6 +3219,18 @@
             updateCallout(state.boxes[0] || null);
             syncFindingSelection();
             appendTrace(data);
+
+            const rfCount = (data.result.red_flags || []).length;
+            const sigCount = Object.values(data.result.signals || {}).filter(Boolean).length;
+            const warningCount = rfCount > 0 ? rfCount : sigCount;
+            const toastMsg = warningCount > 0
+              ? (d ? d.toastReadyFlags : 'Inspection ready — {n} warning(s) highlighted').replace('{n}', String(warningCount))
+              : (d ? d.toastReadyClear : 'Inspection ready — no major scam signs found');
+            showToast(toastMsg);
+
+            requestAnimationFrame(function () {
+              workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
           } catch (err) {
             showError(err instanceof Error ? err.message : (d ? d.errorDefault : 'Failed to inspect notice.'));
           } finally {
@@ -2868,10 +3251,11 @@
             const dataUrl = await loadFileAsDataUrl(file);
             const img = await loadImageFromUrl(dataUrl);
             const resized = resizeImageToJpeg(img);
-            await runXrayPayload(resized);
+            showPendingPreview(resized, file.name);
           } catch (err) {
-            setLoading(false);
             showError(err instanceof Error ? err.message : (d ? d.errorDefault : 'Could not process image.'));
+          } finally {
+            setLoading(false);
           }
         }
 
@@ -3007,6 +3391,7 @@
         function triggerPreset(presetKey) {
           const d = dict();
           if (state.loading) return;
+          clearPendingPreview();
           hideError();
           setLoading(true, d ? d.loadingSample : 'Generating sample notice...');
           try {
@@ -3022,6 +3407,9 @@
         function switchInputMode(mode) {
           state.inputMode = mode === 'text' ? 'text' : 'image';
           const isText = state.inputMode === 'text';
+          if (isText) {
+            clearPendingPreview();
+          }
           tabImageBtn.classList.toggle('is-active', !isText);
           tabImageBtn.setAttribute('aria-selected', !isText ? 'true' : 'false');
           tabTextBtn.classList.toggle('is-active', isText);
@@ -3177,6 +3565,18 @@
           });
         });
 
+        confirmInspectBtn.addEventListener('click', function () {
+          if (state.pendingPayload && !state.loading) {
+            runXrayPayload(state.pendingPayload);
+          }
+        });
+
+        cancelPreviewBtn.addEventListener('click', function () {
+          if (state.loading) return;
+          clearPendingPreview();
+          hideError();
+        });
+
         fileInput.addEventListener('change', function (evt) {
           const file = evt.target.files && evt.target.files[0];
           if (file) {
@@ -3289,6 +3689,7 @@
 
         resetBtn.addEventListener('click', function () {
           stopSpeech();
+          clearPendingPreview();
           state.imageObj = null;
           state.lastPayload = null;
           state.result = null;
