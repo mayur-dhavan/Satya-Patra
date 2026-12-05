@@ -1,0 +1,6 @@
+{
+  "name": "Notice X-Ray",
+  "description": "Inspect notices and messages received in India for visible red flags, key facts, and reference numbers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
